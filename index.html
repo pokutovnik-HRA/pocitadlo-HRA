@@ -82,9 +82,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .srow{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.srow span{width:8.5em;flex:none}.srow em{color:var(--acc);font-style:normal;font-weight:600}.sidebtn{flex:1;font-size:17px}.sidebtn.now{border:2px solid var(--acc)}
 h2 small{font-family:Barlow,sans-serif;font-size:14px;font-weight:500;color:var(--soft)}
 #bothKpi table td,#bothKpi table th{padding:6px 4px}
+#oppKpi{grid-template-columns:repeat(5,minmax(0,1fr))}#oppKpi .kpi b{font-size:clamp(22px,2.6vw,32px);white-space:nowrap}#oppKpi .kpi span{font-size:13px}
 .span2{grid-column:span 2}@media(max-width:900px){.span2{grid-column:auto}}
 .cmp td:first-child{white-space:nowrap;font-weight:600}
 @media(max-width:600px){.per{flex-wrap:wrap;gap:6px}.badge,.score{font-size:19px;padding:3px 9px}.close,.lockb{min-height:40px;padding:0 10px;font-size:14px}}
+#shotMap,#bothMap{max-width:min(760px,80vh)!important}
 .erow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
 #shotKpi{grid-template-columns:repeat(5,minmax(0,1fr))}
 .o-gol{background:var(--acc);color:#1a0d00;border-color:var(--acc)}
@@ -96,7 +98,7 @@ h2 small{font-family:Barlow,sans-serif;font-size:14px;font-weight:500;color:var(
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .fig{background:var(--bg);border-radius:14px;padding:12px}
 .fig>svg{display:block;width:100%;height:auto}
-.wide2{grid-column:1/-1}.wide2 svg{max-width:860px;margin:0 auto}
+.wide2{grid-column:1/-1}.wide2 svg{max-width:860px;max-height:520px;margin:0 auto}
 .cap{font-size:13px;color:var(--soft);margin-top:6px}
 .kpis6{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 .bars .br{display:grid;grid-template-columns:8.5em minmax(0,1fr) 11.5em;gap:8px;align-items:center;font-size:15px;padding:4px 0}
@@ -138,8 +140,8 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
 </header>
 <nav class="tabs" role="tablist">
   <button class="tab" role="tab" data-v="sestava" aria-selected="false">Sestava</button>
-  <button class="tab" role="tab" data-v="strely" aria-selected="true">Střely</button>
-  <button class="tab" role="tab" data-v="oba" aria-selected="false">Oba týmy</button>
+  <button class="tab" role="tab" data-v="strely" aria-selected="true">MY</button>
+  <button class="tab" role="tab" data-v="oba" aria-selected="false">SOUPEŘ</button>
   <button class="tab" role="tab" data-v="zisky" aria-selected="false">Zisky a ztráty</button>
   <button class="tab" role="tab" data-v="vyhodnoceni" aria-selected="false">Vyhodnocení</button>
 </nav>
@@ -151,8 +153,8 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
   </section>
   <section class="view on" id="v-strely">
     <div class="work wide">
-      <div class="rinkbox"><div class="chips pchips" data-pc></div><svg id="shotMap" viewBox="0 0 400 200" aria-label="Hřiště – klikni na místo zakončení"></svg>
-        <p class="hint sidehint"></p><p class="hint">Klikni na místo, odkud se střílelo (i z vlastní poloviny), vyber číslo hráče a způsob zakončení.</p>
+      <div class="rinkbox"><div class="chips pchips" data-pc></div><svg id="shotMap" viewBox="160 0 240 200" aria-label="Naše útočná polovina – klikni na místo zakončení"></svg>
+        <p class="hint sidehint"></p><p class="hint">Naše střely. Výřez ukazuje naši útočnou polovinu a otáčí se podle třetiny. Klikni na místo, vyber číslo hráče a způsob zakončení.</p>
         <div class="legend" id="shotLegend"></div></div>
       <div><div class="panel"><div class="kpis" id="shotKpi"></div></div>
         <div class="panel"><h3>Způsob zakončení – <span class="pl"></span></h3><table id="shotTable"></table></div>
@@ -161,11 +163,12 @@ textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;border
   </section>
   <section class="view" id="v-oba">
     <div class="work wide">
-      <div class="rinkbox"><div class="chips pchips" data-pc></div><svg id="bothMap" viewBox="0 0 400 200" aria-label="Hřiště – střely obou týmů"></svg>
-        <p class="hint sidehint"></p><p class="hint">Střely našeho týmu i soupeře. Tým se předvybere podle poloviny, kam klikneš – v okně ho můžeš přepnout. Naše střely se ukazují i na listu Střely, nezapisujte je dvakrát.</p>
+      <div class="rinkbox"><div class="chips pchips" data-pc></div><svg id="bothMap" viewBox="0 0 240 200" aria-label="Útočná polovina soupeře – klikni na místo zakončení soupeře"></svg>
+        <p class="hint sidehint-opp"></p><p class="hint">Střely soupeře. Výřez ukazuje útočnou polovinu soupeře a otáčí se podle třetiny. Klikni na místo, vyber číslo hráče soupeře a způsob zakončení.</p>
         <div class="legend" id="bothLegend"></div></div>
-      <div><div class="panel"><h3>Srovnání – <span class="pl"></span></h3><div id="bothKpi"></div></div>
-        <div class="panel span2"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Akce – <span class="pl"></span></h3><button id="undoBoth">Zpět poslední</button></div><ul class="log all" id="bothLog"></ul></div></div>
+      <div><div class="panel"><div class="kpis" id="oppKpi"></div><h3 style="margin-top:14px">MY vs. SOUPEŘ – <span class="pl"></span></h3><div id="bothKpi"></div></div>
+        <div class="panel"><h3>Zakončení soupeře – <span class="pl"></span></h3><table id="oppTable"></table></div>
+        <div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Akce soupeře – <span class="pl"></span></h3><button id="undoBoth">Zpět poslední</button></div><ul class="log all" id="bothLog"></ul><p class="hint">Klikni na značku nebo na Upravit.</p></div></div>
     </div>
   </section>
   <section class="view" id="v-zisky">
@@ -353,8 +356,9 @@ const vpLabel=()=>vp==='cur'?(S.done?'konec zápasu':PER[S.period].toLowerCase()
 function drawMaps(){
   const ps=shownP(),vis=S.ev.filter(e=>!ps||ps.includes(e.p)),oR=ourRight();
   const tmp=k=>pend&&pend.map===k?`<circle class="tmp" cx="${pend.sx}" cy="${pend.sy}" r="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="${pend.sx}" cy="${pend.sy}" r="3" fill="#fff"/>`:'';
-  $('#shotMap').innerHTML=rinkL(oR)+vis.filter(e=>e.m==='shot'&&e.team==='my').map(e=>shotMark(e,flipFor('my'))).join('')+tmp('shot');
-  $('#bothMap').innerHTML=rinkL(oR,true)+vis.filter(e=>e.m==='shot').map(e=>shotMark(e,flipFor(e.team))).join('')+tmp('both');
+  const seg=(id,right,name)=>{$(id).setAttribute('viewBox',right?'160 0 240 200':'0 0 240 200');return rink()+(right?lab(206,'start',name+' →'):lab(194,'end','← '+name))};
+  $('#shotMap').innerHTML=seg('#shotMap',oR,'náš útok')+vis.filter(e=>e.m==='shot'&&e.team==='my').map(e=>shotMark(e,flipFor('my'))).join('')+tmp('shot');
+  $('#bothMap').innerHTML=seg('#bothMap',!oR,'útok soupeře')+vis.filter(e=>e.m==='shot'&&e.team==='sup').map(e=>shotMark(e,flipFor('sup'))).join('')+tmp('both');
   $('#glMap').innerHTML=rinkL(oR)+vis.filter(e=>e.m==='gl').map(e=>glMark(e,flipFor('my'))).join('')+tmp('gl');
   const used=[1,2,3,4].filter(p=>p!==S.period&&(S.closed.includes(p)||S.ev.some(e=>e.p===p)));
   const ch=`<button data-vp="cur" aria-pressed="${vp==='cur'}">Aktuální${S.done?'':' ('+PSHORT[S.period]+(S.period<4?' tř.':'')+')'}</button>`+used.map(p=>`<button data-vp="${p}" aria-pressed="${vp==p}">${PER[p]}</button>`).join('')+`<button data-vp="all" aria-pressed="${vp==='all'}">Vše</button>`;
@@ -362,6 +366,7 @@ function drawMaps(){
   for(const c of document.querySelectorAll('.pl'))c.textContent=vpLabel();
   const sh=`Pohled z naší střídačky · ${PER[dispP()]}: náš útok ${oR?'doprava →':'← doleva'}. Strany nastavíš v záložce Sestava.`;
   for(const c of document.querySelectorAll('.sidehint'))c.textContent=sh;
+  for(const c of document.querySelectorAll('.sidehint-opp'))c.textContent=`${PER[dispP()]}: soupeř útočí ${oR?'← doleva':'doprava →'} (pohled z naší střídačky). Strany nastavíš v záložce Sestava.`;
 }
 function legendIcon(inner){return `<svg viewBox="-8 -8 16 16" style="background:#1f5fae;border-radius:3px">${inner}</svg>`}
 function legends(){
@@ -378,11 +383,13 @@ function panels(){
   $('#shotKpi').innerHTML=`<div class="kpi"><b>${s.shots}</b><span>Střely celkem</span></div><div class="kpi"><b style="color:var(--acc)">${s.goals}</b><span>Góly</span></div><div class="kpi"><b>${s.blocks}</b><span>Do bloku</span></div><div class="kpi"><b>${s.misses}</b><span>Mimo</span></div><div class="kpi"><b>${s.pct} %</b><span>Úspěšnost</span></div>`;
   $('#shotTable').innerHTML=`<tr><th>Způsob</th><th class="n">Střely</th><th class="n">Blok</th><th class="n">Mimo</th><th class="n">Góly</th></tr>`+ST.map(t=>{const a=s.sh.filter(e=>e.kind===t.k);return `<tr><td>${t.n}</td><td class="n">${a.length}</td><td class="n">${a.filter(e=>e.res==='blok').length}</td><td class="n">${a.filter(e=>e.res==='mimo').length}</td><td class="n">${a.filter(e=>e.res==='gol').length}</td></tr>`}).join('');
   $('#bothKpi').innerHTML=cmpTable(s,o);
+  $('#oppKpi').innerHTML=`<div class="kpi"><b>${o.shots}</b><span>Střely celkem</span></div><div class="kpi"><b style="color:var(--loss)">${o.goals}</b><span>Góly</span></div><div class="kpi"><b>${o.blocks}</b><span>Do bloku</span></div><div class="kpi"><b>${o.misses}</b><span>Mimo</span></div><div class="kpi"><b>${o.pct} %</b><span>Úspěšnost</span></div>`;
+  $('#oppTable').innerHTML=`<tr><th>Způsob</th><th class="n">Střely</th><th class="n">Blok</th><th class="n">Mimo</th><th class="n">Góly</th></tr>`+ST.map(t=>{const a=o.sh.filter(e=>e.kind===t.k);return `<tr><td>${t.n}</td><td class="n">${a.length}</td><td class="n">${a.filter(e=>e.res==='blok').length}</td><td class="n">${a.filter(e=>e.res==='mimo').length}</td><td class="n">${a.filter(e=>e.res==='gol').length}</td></tr>`}).join('');
   $('#glKpi').innerHTML=`<div class="kpi"><b class="pos">${s.gains}</b><span>Zisky</span></div><div class="kpi"><b class="neg">${s.loss}</b><span>Ztráty</span></div><div class="kpi"><b class="${s.bal>0?'pos':s.bal<0?'neg':''}">${sgn(s.bal)}</b><span>Bilance</span></div>`;
   $('#glTable').innerHTML=`<tr><th>Typ</th><th class="n">Zisky</th><th class="n">Ztráty</th></tr>`+['souboj','prihravka','blok','mimo'].map(k=>{const g=GT.find(t=>t.k===k),l=LT.find(t=>t.k===k);
     const name=k==='souboj'?'Souboj':k==='prihravka'?'Přihrávka (chycená / špatná)':g?g.n:l.n;return `<tr><td>${name}</td><td class="n">${g?s.gl.filter(e=>e.res==='zisk'&&e.kind===k).length:'–'}</td><td class="n">${l?s.gl.filter(e=>e.res==='ztrata'&&e.kind===k).length:'–'}</td></tr>`}).join('');
   const lg=(f,id)=>{const a=S.ev.filter(e=>f(e)&&(!ps||ps.includes(e.p))).slice().reverse();$(id).innerHTML=a.length?a.map(logItem).join(''):'<li><small>Zatím nic – klikni do hřiště.</small></li>'};
-  lg(e=>e.m==='shot'&&e.team==='my','#shotLog');lg(e=>e.m==='shot','#bothLog');lg(e=>e.m==='gl','#glLog');
+  lg(e=>e.m==='shot'&&e.team==='my','#shotLog');lg(e=>e.m==='shot'&&e.team==='sup','#bothLog');lg(e=>e.m==='gl','#glLog');
   $('#badge').textContent=S.done?'Konec zápasu':PER[S.period];
   $('#score').textContent=stats(null).goals+' : '+stats(null,S,'sup').goals;
   $('#closeBtn').disabled=S.done;$('#closeBtn').style.opacity=S.done?.4:1;
@@ -416,6 +423,7 @@ function playerTable(D,ps,team){const sh=evs('shot',ps,D).filter(e=>e.team===tea
   const rows=nums.map(n=>{const a=sh.filter(e=>e.num===n),g=gl.filter(e=>e.num===n),gz=g.filter(e=>e.res==='zisk').length,gt=g.length-gz,go=cntR(a,'gol');
     return `<tr><td>${n==null?'bez čísla':'#'+n}</td><td class="n">${a.length}</td><td class="n">${go+cntR(a,'strela')}</td><td class="n">${go}</td><td class="n">${cntR(a,'blok')}</td><td class="n">${cntR(a,'mimo')}</td>${team==='my'?`<td class="n">${gz}</td><td class="n">${gt}</td><td class="n ${gz-gt>0?'pos':gz-gt<0?'neg':''}">${sgn(gz-gt)}</td>`:''}</tr>`}).join('');
   return `<div class="scroll"><table class="mx"><tr><th>Hráč</th><th class="n">Střely</th><th class="n">Na bránu</th><th class="n">Góly</th><th class="n">Blok</th><th class="n">Mimo</th>${team==='my'?'<th class="n">Zisky</th><th class="n">Ztráty</th><th class="n">Bilance</th>':''}</tr>${rows}</table></div>`}
+const vbFor=sh=>sh.some(e=>e.x<160)?'0 0 400 200':'160 0 240 200';
 function report(ps,D=S){
   const s=stats(ps,D),o=stats(ps,D,'sup');
   if(!s.sh.length&&!s.gl.length&&!o.sh.length)return '<p class="empty">V tomto výběru zatím nejsou žádná data.</p>';
@@ -439,11 +447,11 @@ function report(ps,D=S){
   const pOur=playerTable(D,ps,'my'),pOpp=playerTable(D,ps,'sup');
   const players=(pOur||pOpp)?`<div class="fig wide2"><h3>Hráči – náš tým</h3>${pOur||'<p class="cap">Zatím žádné akce s číslem.</p>'}${pOpp?`<h3 style="margin-top:16px">Hráči – soupeř</h3>${pOpp}`:''}</div>`:'';
   const opp=o.shots?`<div class="fig wide2"><h3>Náš tým vs. soupeř</h3>${cmpTable(s,o)}</div>
-   <div class="fig wide2"><h3>Mapa střel soupeře</h3><svg viewBox="0 0 400 200">${rinkL(true,false,true)}${o.sh.map(e=>shotMark(e,false)).join('')}</svg><p class="cap">Soupeř útočí doprava (mapa je otočená z jeho pohledu).</p></div>
+   <div class="fig wide2"><h3>Mapa střel soupeře</h3><svg viewBox="${vbFor(o.sh)}">${rinkL(true,false,true)}${o.sh.map(e=>shotMark(e,false)).join('')}</svg><p class="cap">Soupeř útočí doprava (mapa je otočená z jeho pohledu).</p></div>
    <div class="fig wide2"><h3>Čím zakončoval soupeř</h3>${typeTable(o)}<h3 style="margin-top:16px">Odkud zakončoval soupeř</h3>${zoneTable(o)}</div>`:'';
   return kp+`<div class="rgrid">
-   ${s.shots?`<div class="fig wide2"><h3>Mapa našich střel</h3><svg viewBox="0 0 400 200">${rinkL(true)}${s.sh.map(e=>shotMark(e,false)).join('')}</svg><div class="legend">${legS}</div></div>
-   <div class="fig wide2"><h3>Naše střely podle zón</h3><svg viewBox="0 0 400 200">${rinkL(true)}${zoneHeat(s)}</svg><p class="cap">Číslo v zóně = góly / střely celkem. Sytější barva = víc střel. Mapy ve vyhodnocení jsou vždy otočené tak, že útočíme doprava.</p></div>`:''}
+   ${s.shots?`<div class="fig wide2"><h3>Mapa našich střel</h3><svg viewBox="${vbFor(s.sh)}">${rinkL(true)}${s.sh.map(e=>shotMark(e,false)).join('')}</svg><div class="legend">${legS}</div></div>
+   <div class="fig wide2"><h3>Naše střely podle zón</h3><svg viewBox="${vbFor(s.sh)}">${rinkL(true)}${zoneHeat(s)}</svg><p class="cap">Číslo v zóně = góly / střely celkem. Sytější barva = víc střel. Mapy ve vyhodnocení jsou vždy otočené tak, že útočíme doprava.</p></div>`:''}
    <div class="fig"><h3>Způsob zakončení</h3>${tb}<p class="cap"><span style="color:var(--acc)">■</span> góly &nbsp; <span style="color:var(--soft)">■</span> na bránu &nbsp; <span style="color:var(--track2)">■</span> do bloku &nbsp; <span style="color:var(--track3)">■</span> mimo · G góly, B bloky, M mimo</p></div>
    <div class="fig"><h3>Zisky podle typu</h3>${gb}<h3 style="margin-top:14px">Ztráty podle typu</h3>${lb}</div>
    ${anal}${players}${opp}
@@ -479,11 +487,11 @@ function typeGroups(m,attr,e){const b=(res,ks,cls)=>ks.map(k=>{const L=m==='shot
 const teamSeg=(cur,attr)=>`<div class="grp"><h3>Tým</h3><div class="seg"><button class="${cur==='my'?'cur':''}" ${attr}="my">Náš tým</button><button class="${cur==='sup'?'cur opp':''}" ${attr}="sup">Soupeř</button></div></div>`;
 let addSt={team:'my',num:null};
 function normFor(team){const P=ROT(pend.sx,pend.sy,flipFor(team));return {...P,z:zoneOf(P.x,P.y)}}
-function addSheet(keep){const m=pend.map==='gl'?'gl':'shot',team=pend.map==='both'?addSt.team:'my',n=normFor(team);
+function addSheet(keep){const m=pend.map==='gl'?'gl':'shot',team=pend.map==='both'?'sup':'my',n=normFor(team);
   openSheet(`<h2>${m==='shot'?(team==='sup'?'Zakončení soupeře':'Zakončení'):'Zisk nebo ztráta'}</h2><p class="zone">${esc(zoneName(n.z))}${team==='sup'?' (z pohledu soupeře)':''} · zapíše se do: ${PER[S.period]}</p>
-   ${pend.map==='both'?teamSeg(team,'data-team'):''}<div class="grp"><h3>Hráč (číslo) – vyber před typem akce</h3>${numChips(team,addSt.num,'data-num')}</div>
+   <div class="grp"><h3>Hráč (číslo) – vyber před typem akce</h3>${numChips(team,addSt.num,'data-num')}</div>
    ${typeGroups(m,'data-add')}<button class="cancel" data-x>Zrušit</button>`,keep)}
-function openAdd(map,sx,sy){pend={map,sx,sy};const oR=ourRight();addSt={team:map==='both'?((oR?sx>=200:sx<200)?'my':'sup'):'my',num:null};drawMaps();addSheet()}
+function openAdd(map,sx,sy){pend={map,sx,sy};const oR=ourRight();addSt={team:map==='both'?'sup':'my',num:null};drawMaps();addSheet()}
 function openEdit(id){const e=S.ev.find(x=>x.id===id);if(!e||!canEdit())return;editId=id;drawMaps();
   openSheet(`<h2>Upravit: ${esc(evLabel(e))}</h2><p class="zone">${esc(zoneName(e.z))} · ${PER[e.p]}</p><p class="hint" style="margin:-6px 0 10px">Klepnutím na jinou volbu akci přepíšeš.</p>
    ${e.m==='shot'?teamSeg(e.team,'data-uteam'):''}<div class="grp"><h3>Hráč (číslo)</h3>${numChips(e.team,e.num,'data-unum')}</div>${typeGroups(e.m,'data-upd',e)}
@@ -491,6 +499,7 @@ function openEdit(id){const e=S.ev.find(x=>x.id===id);if(!e||!canEdit())return;e
    <div class="erow"><button data-move>Přesunout na mapě</button><button data-addhere>Přidat novou akci sem</button><button class="danger" data-delete>Smazat</button></div><button class="cancel" data-x>Zavřít</button>`)}
 const MAPS={shot:'#shotMap',both:'#bothMap',gl:'#glMap'};
 function mapClick(map,ev){const {x,y}=toMap($(MAPS[map]),ev);if(x<0||x>400||y<0||y>200)return;
+  if(map!=='gl'){const right=map==='shot'?ourRight():!ourRight();if(right?x<160:x>240)return}
   if(moveId){const e=S.ev.find(q=>q.id===moveId);const id=moveId;moveId=null;$('#moveBar').hidden=true;
     if(e&&(e.m==='gl')===(map==='gl')){const P=ROT(x,y,flipFor(e.team));apiUpd(id,{x:P.x,y:P.y,z:zoneOf(P.x,P.y)})}else drawMaps();return}
   const mk=ev.target.closest('[data-eid]');if(mk)return openEdit(mk.dataset.eid);
@@ -505,13 +514,13 @@ $('#sheetV').addEventListener('click',ev=>{const t=ev.target;if(t===$('#sheetV')
     const pr=t.closest('[data-per]');if(pr){closeSheet();if(+pr.dataset.per!==e.p)apiUpd(id,{p:+pr.dataset.per});return}
     if(t.closest('[data-delete]')){closeSheet();apiDel(id);return}
     if(t.closest('[data-move]')){closeSheet();moveId=id;$('#moveBar').hidden=false;drawMaps();return}
-    if(t.closest('[data-addhere]')){closeSheet();if(blocked())return;const map=e.m==='gl'?'gl':(e.team==='sup'||curView==='oba'?'both':'shot');const P=ROT(e.x,e.y,flipFor(e.team));openAdd(map,P.x,P.y);return}
+    if(t.closest('[data-addhere]')){closeSheet();if(blocked())return;const map=e.m==='gl'?'gl':(e.team==='sup'?'both':'shot');const P=ROT(e.x,e.y,flipFor(e.team));openAdd(map,P.x,P.y);return}
     return}
   if(!pend)return;
   const tb=t.closest('[data-team]');if(tb){addSt.team=tb.dataset.team;addSt.num=null;return addSheet(true)}
   const nb=t.closest('[data-num]');if(nb){addSt.num=nb.dataset.num==='-'?null:+nb.dataset.num;return addSheet(true)}
   const a=t.closest('[data-add]');if(!a)return;
-  const [res,kind]=a.dataset.add.split(':');const team=pend.map==='both'?addSt.team:'my',n=normFor(team);
+  const [res,kind]=a.dataset.add.split(':');const team=pend.map==='both'?'sup':'my',n=normFor(team);
   const e={id:newId(),p:S.period,m:pend.map==='gl'?'gl':'shot',res,kind,x:n.x,y:n.y,z:n.z,team,num:addSt.num};pend=null;$('#sheetV').classList.remove('on');apiAdd(e)});
 document.addEventListener('click',ev=>{const d=ev.target.closest('[data-edit]');if(d)openEdit(d.dataset.edit);
   const v=ev.target.closest('[data-vp]');if(v){vp=v.dataset.vp;render()}
@@ -524,7 +533,7 @@ $('#clrOur').onclick=()=>{if(canEdit())apiMatch({our:[]})};
 $('#clrOpp').onclick=()=>{if(canEdit())apiMatch({opp:[]})};
 $('#prevOur').onclick=()=>{const m=matches.find(x=>x.id!==curId&&x.our.length);if(m&&canEdit())apiMatch({our:m.our.slice()})};
 function undo(f){if(mode==='shared'&&!canWrite)return setNote();for(let i=S.ev.length-1;i>=0;i--){if(f(S.ev[i])&&S.ev[i].p===S.period){apiDel(S.ev[i].id);break}}}
-$('#undoShot').onclick=()=>undo(e=>e.m==='shot'&&e.team==='my');$('#undoBoth').onclick=()=>undo(e=>e.m==='shot');$('#undoGl').onclick=()=>undo(e=>e.m==='gl');
+$('#undoShot').onclick=()=>undo(e=>e.m==='shot'&&e.team==='my');$('#undoBoth').onclick=()=>undo(e=>e.m==='shot'&&e.team==='sup');$('#undoGl').onclick=()=>undo(e=>e.m==='gl');
 $('#match').oninput=ev=>{S.match=ev.target.value;$('#sumTitle').textContent='Vyhodnocení'+(S.match?' – '+S.match:'');if(mode==='local')return save();if(!canWrite||!curId)return;clearTimeout(nameT);nameT=setTimeout(()=>mCol().doc(curId).update({name:S.match.slice(0,80)}).catch(fail),600)};
 $('#matchSel').onchange=ev=>{viewId=ev.target.value===curId?null:ev.target.value;sel='all';summary()};
 for(const t of document.querySelectorAll('.tab'))t.onclick=()=>show(t.dataset.v);
